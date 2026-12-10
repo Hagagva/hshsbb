@@ -6,7 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract Project Zip
-        run: for f in *.zip; do unzip -o "$f"; done
+        run: |
+          for f in *.zip; do unzip -o "$f"; done
+          python3 -c 'p="StrongVPN/app/src/main/java/com/strongvpn/app/ServerManager.kt"; s=open(p).read(); open(p,"w").write(s.replace("joinToString(\""+chr(10)+"\")", "joinToString(\""+chr(92)+"n\")"))'
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
